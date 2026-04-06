@@ -32,3 +32,41 @@
 [2026-04-06T21:01:12.580Z] [INFO] [Express] POST /auth/register 
 [2026-04-06T21:01:12.796Z] [INFO] [Auth] New user registered: bob@test.com 
 [2026-04-06T21:01:12.818Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:02:33.028Z] [INFO] [Express] GET /auth/register 
+[2026-04-06T21:04:04.466Z] [INFO] [Express] GET / 
+[2026-04-06T21:04:11.442Z] [INFO] [Express] GET /auth/register 
+[2026-04-06T21:04:28.783Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T21:04:28.921Z] [INFO] [Auth] New user registered: onomee945@gmail.com 
+[2026-04-06T21:04:28.940Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:04:48.653Z] [INFO] [Express] GET /auth/logout 
+[2026-04-06T21:04:48.655Z] [INFO] [Auth] User logged out: onomee945@gmail.com 
+[2026-04-06T21:04:48.677Z] [INFO] [Express] GET / 
+[2026-04-06T21:04:50.840Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T21:04:52.189Z] [INFO] [Express] POST /auth/login 
+[2026-04-06T21:04:52.311Z] [INFO] [Auth] User logged in: onomee945@gmail.com 
+[2026-04-06T21:04:52.324Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:04:58.050Z] [INFO] [Express] GET /auth/logout 
+[2026-04-06T21:04:58.052Z] [INFO] [Auth] User logged out: onomee945@gmail.com 
+[2026-04-06T21:04:58.073Z] [INFO] [Express] GET / 
+[2026-04-06T21:05:01.210Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T21:05:06.211Z] [INFO] [Express] POST /auth/login 
+[2026-04-06T21:05:06.328Z] [INFO] [Auth] User logged in: onomee945@gmail.com 
+[2026-04-06T21:05:06.341Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:05:21.803Z] [INFO] [Express] POST /todo/add 
+[2026-04-06T21:05:21.811Z] [INFO] [Todo] Todo added by onomee945@gmail.com: skipping time 
+[2026-04-06T21:05:21.826Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:05:50.569Z] [INFO] [Express] POST /todo/toggle/69d4201164a28a6d6ea4eb36 
+[2026-04-06T21:05:50.594Z] [INFO] [Todo] Todo toggled by onomee945@gmail.com: skipping time -> true 
+[2026-04-06T21:05:50.611Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:05:58.490Z] [INFO] [Express] POST /todo/toggle/69d4201164a28a6d6ea4eb36 
+[2026-04-06T21:05:58.499Z] [INFO] [Todo] Todo toggled by onomee945@gmail.com: skipping time -> false 
+[2026-04-06T21:05:58.518Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:06:01.489Z] [INFO] [Express] POST /todo/toggle/69d4201164a28a6d6ea4eb36 
+[2026-04-06T21:06:01.501Z] [INFO] [Todo] Todo toggled by onomee945@gmail.com: skipping time -> true 
+[2026-04-06T21:06:01.523Z] [INFO] [Express] GET /todo 
+[2026-04-06T21:06:04.592Z] [INFO] [Express] GET /auth/logout 
+[2026-04-06T21:06:04.594Z] [INFO] [Auth] User logged out: onomee945@gmail.com 
+[2026-04-06T21:06:04.620Z] [INFO] [Express] GET / 
+[2026-04-06T23:28:48.218Z] [INFO] [Express] GET / 
+[2026-04-06T23:28:49.419Z] [INFO] [Express] GET /favicon.ico 
+[2026-04-06T23:28:49.426Z] [WARN] [NotFound] Route not found: GET /favicon.ico 
