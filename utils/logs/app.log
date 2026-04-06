@@ -9,3 +9,26 @@
 [2026-04-06T20:25:21.632Z] [INFO] [Express] GET /auth/register 
 [2026-04-06T20:25:21.683Z] [INFO] [Express] GET /auth/login 
 [2026-04-06T20:35:43.802Z] [INFO] [Express] GET / 
+[2026-04-06T20:52:14.949Z] [INFO] [Express] GET / 
+[2026-04-06T20:52:15.244Z] [INFO] [Express] GET /favicon.ico 
+[2026-04-06T20:52:15.249Z] [WARN] [NotFound] Route not found: GET /favicon.ico 
+[2026-04-06T20:52:21.068Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T20:52:32.869Z] [INFO] [Express] POST /auth/login 
+[2026-04-06T20:52:32.897Z] [WARN] [Auth] Login failed: User not found - onomee945@gmail.com 
+[2026-04-06T20:52:35.425Z] [INFO] [Express] GET /auth/register 
+[2026-04-06T20:52:56.386Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T20:52:56.392Z] [WARN] [Auth] Registration failed: Passwords do not match 
+[2026-04-06T20:53:21.610Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T20:53:43.668Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T20:53:47.296Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T20:53:56.864Z] [INFO] [Express] POST /auth/login 
+[2026-04-06T20:53:56.872Z] [WARN] [Auth] Login failed: User not found - onomee945@gmail.com 
+[2026-04-06T20:53:58.788Z] [INFO] [Express] GET /auth/register 
+[2026-04-06T20:54:35.951Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T20:54:43.702Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T20:57:18.797Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T20:59:12.844Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T20:59:24.089Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T21:01:12.580Z] [INFO] [Express] POST /auth/register 
+[2026-04-06T21:01:12.796Z] [INFO] [Auth] New user registered: bob@test.com 
+[2026-04-06T21:01:12.818Z] [INFO] [Express] GET /todo 

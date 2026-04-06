@@ -51,7 +51,17 @@ router.post("/register", async (req, res) => {
     res.redirect("/todo");
   } catch (error) {
     logger.error("Auth", "Registration error:", error.message);
-    res.render("register", { error: "Registration failed" });
+    console.error("Full error:", error);
+    
+    // Provide specific error message
+    let errorMessage = "Registration failed";
+    if (error.code === 11000) {
+      errorMessage = "Email already exists";
+    } else if (error.name === "ValidationError") {
+      errorMessage = "Invalid input data";
+    }
+    
+    res.render("register", { error: errorMessage });
   }
 });
 
