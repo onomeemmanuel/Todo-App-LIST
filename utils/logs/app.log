@@ -1,0 +1,11 @@
+[2026-04-06T01:26:13.617Z] [INFO] [Express] GET /auth/register 
+[2026-04-06T01:26:13.702Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T01:26:30.713Z] [INFO] [Express] GET /todo/ 
+[2026-04-06T01:26:30.735Z] [WARN] [Todo] Unauthorized access attempt 
+[2026-04-06T01:26:31.718Z] [INFO] [Express] GET /auth/register 
+[2026-04-06T01:26:31.755Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T20:25:20.527Z] [INFO] [Express] GET /todo/ 
+[2026-04-06T20:25:20.540Z] [WARN] [Todo] Unauthorized access attempt 
+[2026-04-06T20:25:21.632Z] [INFO] [Express] GET /auth/register 
+[2026-04-06T20:25:21.683Z] [INFO] [Express] GET /auth/login 
+[2026-04-06T20:35:43.802Z] [INFO] [Express] GET / 

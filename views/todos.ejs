@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todos - Todo App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h1 { color: #333; }
+        .logout-btn { background-color: #dc3545; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: 600; transition: all 0.3s ease; }
+        .logout-btn:hover { background-color: #c82333; transform: translateY(-2px); }
+        .add-form { display: flex; gap: 10px; margin-bottom: 30px; }
+        .add-form input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+        .add-form input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 5px rgba(102, 126, 234, 0.3); }
+        .add-form button { padding: 12px 30px; background-color: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+        .add-form button:hover { background-color: #5568d3; transform: translateY(-2px); }
+        .todo-list { display: flex; flex-direction: column; gap: 12px; }
+        .todo-item { display: flex; align-items: center; gap: 15px; padding: 15px; background-color: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea; transition: all 0.3s ease; }
+        .todo-item:hover { background-color: #f0f1f5; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+        .todo-item.completed { opacity: 0.7; border-left-color: #28a745; }
+        .todo-item.completed .todo-text { text-decoration: line-through; color: #999; }
+        .todo-text { flex: 1; color: #333; font-size: 16px; }
+        .todo-actions { display: flex; gap: 10px; }
+        .toggle-btn { background-color: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 12px; transition: all 0.3s ease; }
+        .toggle-btn:hover { background-color: #218838; transform: translateY(-2px); }
+        .toggle-btn.complete { background-color: #ffc107; color: #333; }
+        .delete-btn { background-color: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 12px; transition: all 0.3s ease; }
+        .delete-btn:hover { background-color: #c82333; transform: translateY(-2px); }
+        .empty { text-align: center; color: #999; padding: 40px 20px; font-size: 18px; }
+        .stats { background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; display: flex; gap: 20px; justify-content: center}
+        .stat { text-align: center; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>📋 My Todos</h1>
+                <p style="color: #666; margin-top: 5px;">Logged in as: <strong><%= user.username %></strong></p>
+            </div>
+            <a href="/auth/logout" class="logout-btn">🚪 Logout</a>
+        </div>
+
+        <form class="add-form" method="POST" action="/todo/add">
+            <input type="text" name="title" placeholder="✏️ Add a new todo..." required>
+            <button type="submit">Add Todo</button>
+        </form>
+
+        <% if (todos && todos.length > 0) { %>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value"><%= todos.length %></div>
+                    <div class="stat-label">Total Todos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value"><%= todos.filter(t => !t.completed).length %></div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value"><%= todos.filter(t => t.completed).length %></div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+
+            <div class="todo-list">
+                <% todos.forEach(todo => { %>
+                    <div class="todo-item <%= todo.completed ? 'completed' : '' %>">
+                        <span class="todo-text"><%= todo.title %></span>
+                        <div class="todo-actions">
+                            <form method="POST" action="/todo/toggle/<%= todo._id %>" style="display: inline;">
+                                <button type="submit" class="toggle-btn <%= todo.completed ? 'complete' : '' %>">
+                                    <%= todo.completed ? '↩️ Undo' : '✓ Complete' %>
+                                </button>
+                            </form>
+                            <form method="POST" action="/todo/delete/<%= todo._id %>" style="display: inline;">
+                                <button type="submit" class="delete-btn">🗑️ Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <div class="empty">
+                ✨ No todos yet. Add one to get started!
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

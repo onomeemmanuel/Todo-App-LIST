@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { max-width: 600px; width: 90%; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); text-align: center; }
+        h1 { color: #333; margin-bottom: 20px; font-size: 2.5em; }
+        p { color: #666; font-size: 16px; margin-bottom: 30px; }
+        .button-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        a, button { padding: 12px 30px; text-decoration: none; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.3s ease; }
+        .btn-primary { background-color: #667eea; color: white; }
+        .btn-primary:hover { background-color: #5568d3; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+        .btn-secondary { background-color: #764ba2; color: white; }
+        .btn-secondary:hover { background-color: #653a87; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4); }
+        .user-info { background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .user-info p { margin-bottom: 0; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Todo App</h1>
+        <% if (user) { %>
+            <div class="user-info">
+                <p>Welcome, <strong><%= user.username %></strong>!</p>
+            </div>
+            <p>You have access to your personal todo list</p>
+            <div class="button-group">
+                <a href="/todo" class="btn-primary">📋 View Todos</a>
+                <a href="/auth/logout" class="btn-secondary">🚪 Logout</a>
+            </div>
+        <% } else { %>
+            <p>Organize your tasks efficiently with our simple todo app</p>
+            <div class="button-group">
+                <a href="/auth/login" class="btn-primary">🔐 Login</a>
+                <a href="/auth/register" class="btn-secondary">✍️ Register</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
