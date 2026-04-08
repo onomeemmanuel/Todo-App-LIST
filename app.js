@@ -1,10 +1,10 @@
 const express = require("express");
 const path = require("path");
 const session = require("express-session");
-const connectDB = require("./config/db");
+const connectDB = require("./db");
 const logger = require("./utils/logger");
 const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
-require("dotenv").config({ path: path.resolve(__dirname, "config", ".env") });
+require("dotenv").config();
 
 const app = express();
 app.set("view engine", "ejs");

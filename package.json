@@ -1,8 +1,8 @@
 {
   "name": "todo-app",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Todo app with auth and MongoDB",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "jest --runInBand"
