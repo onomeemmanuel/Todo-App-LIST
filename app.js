@@ -1,10 +1,9 @@
 const express = require("express");
 const path = require("path");
 const session = require("express-session");
-const connectDB = require("./config/db");
-const logger = require("./utils/logger");
+const connectDB = require("./db");
 const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
-require("dotenv").config({ path: path.resolve(__dirname, "config", ".env") });
+require("dotenv").config();
 
 const app = express();
 app.set("view engine", "ejs");
@@ -12,12 +11,6 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Logging middleware
-app.use((req, res, next) => {
-  logger.info("Express", `${req.method} ${req.path}`);
-  next();
-});
 
 // Sessions
 app.use(
@@ -49,3 +42,5 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 module.exports = app;
+
+
